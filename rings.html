@@ -626,9 +626,19 @@ function frame(now){
 // ---------- start ----------
 (async () => {
   try {
-    const file = params.get('file') || await newestFile();
-    const [text, marks] = await Promise.all([ (await fetch('data/' + encodeURIComponent(file), { cache:'no-store' })).text(), loadMarks(file) ]);
-    BINS = parse(text);
+    let file, marks;
+    const EMB = window.PENCIL_EMBED;           // set only in the self-contained single-file version (build_standalone.py)
+    if (EMB){
+      // times are stored as seconds of the day, so they show the same clock time in any time zone
+      const day0 = Date.parse(EMB.day + 'T00:00:00') / 1000;
+      BINS = EMB.k.map((k, i) => ({ k, t: day0 + EMB.t0 + k*CFG.BIN, n:1, e: EMB.e[i], rough: EMB.r[i], s: EMB.s[i] }));
+      marks = EMB.marks.map(([a, b]) => [day0 + a, day0 + b]);
+      file = EMB.file;
+    } else {
+      file = params.get('file') || await newestFile();
+      let text; [text, marks] = await Promise.all([ (await fetch('data/' + encodeURIComponent(file), { cache:'no-store' })).text(), loadMarks(file) ]);
+      BINS = parse(text);
+    }
     S = analyse(BINS, marks);
     if (!S.length){ $('msg').textContent = 'לא נמצאו סשנים בקובץ'; return; }
     build();

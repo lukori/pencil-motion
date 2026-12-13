@@ -15,6 +15,17 @@ The background button at the bottom left is invisible on purpose (still clickabl
 
 Double-click **`live.command`** in Finder (V1 on the cable, V2 on the pencil with its battery). It starts the recorder and a local web server, then opens `http://localhost:8766/spiral.html`. The spiral redraws every 5 seconds as you draw. Ctrl+C or closing the window stops everything, and the recording is saved. The live view only works on this Mac; the GitHub Pages copy shows the saved recordings.
 
+## Single-file version (any browser, no internet)
+
+`pencil-rings.html` is the whole rings piece in one file (~3 MB): the recording, the sketch marks and three.js are all inside it. Double-click it, or send it to someone, and it opens in any modern browser (Chrome, Safari, Firefox) with no server and no internet.
+Rebuild it after a new recording or a change to `rings.html`:
+
+```bash
+python3 build_standalone.py
+```
+
+It uses the newest recording (or `python3 build_standalone.py pencil_YYYY-MM-DD.csv`). three.js is downloaded once into `.vendor_three/`.
+
 ## Hardware
 
 | | Program | Role |
