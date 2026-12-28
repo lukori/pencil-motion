@@ -26,6 +26,12 @@ python3 build_standalone.py
 
 It uses the newest recording (or `python3 build_standalone.py pencil_YYYY-MM-DD.csv`). three.js is downloaded once into `.vendor_three/`.
 
+## Full screen and loop (tablet)
+
+- The corner-brackets button at the bottom right enters / leaves full screen and keeps the screen awake.
+- On Android, "Add to Home screen" / "Install app" from `https://lukori.github.io/pencil-motion/pencil-rings.html` opens it full screen as an app (`manifest.webmanifest`, `icon-*.png`).
+- Playing loops: film → day overview for `LOOP_PAUSE` (12 s) → film again. A touch during the overview restarts the count from `LOOP_PAUSE_TOUCHED` (30 s). Pause stops the loop.
+
 ## Hardware
 
 | | Program | Role |
